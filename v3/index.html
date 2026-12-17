@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Quiz V3 da trilha Road Agêntica para verificar leitura e aplicação do site e do Guia de uso do Roadzinho." />
+  <title>Road Agêntica Quiz V3 — Guia estudado, uso comprovado</title>
+  <style>
+    :root{
+      --black:#0b0711;--road-black:#1a1a1a;--mag:#e54988;--purple:#b250ff;--paper:#f5f1f4;
+      --muted:#b9aeca;--line:rgba(229,73,136,.28);--gold:#ffd166;--good:#53d38a;--bad:#ff8080;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 50% -10%,rgba(178,80,255,.25),transparent 36%),radial-gradient(circle at 20% 75%,rgba(229,73,136,.14),transparent 28%),var(--black);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:84px 84px;animation:drift 50s linear infinite}
+    @keyframes drift{from{background-position:0 0}to{background-position:100px 160px}}
+    .skip{position:fixed;left:12px;top:-60px;z-index:20;background:#fff;color:#111;padding:12px 16px;border-radius:10px;font-weight:800}.skip:focus{top:12px}
+    .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:18px;padding:16px 28px;background:rgba(11,7,17,.76);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .brand{font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#fff;white-space:nowrap}.brand span{color:var(--mag)}
+    .bar{height:9px;flex:1;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mag),var(--purple),var(--gold));transition:width .35s}
+    .score{font-size:14px;color:var(--muted);white-space:nowrap}.score b{color:#fff}.glyphs{display:flex;gap:6px;max-width:34vw;overflow:hidden}.glyphs span{width:24px;height:24px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.08);border-radius:7px;color:rgba(255,255,255,.35);font-size:12px;flex:0 0 auto}.glyphs span.done{color:var(--gold);border-color:rgba(255,209,102,.45);box-shadow:0 0 18px rgba(255,209,102,.12)}
+    main{width:min(980px,92vw);margin:0 auto;padding:56px 0 80px}.screen{display:none}.screen.active{display:block;animation:fade .3s ease}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .hero{text-align:center;padding:52px 0 36px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.22em;font-weight:800;font-size:13px}.hero h1{font-size:clamp(40px,6vw,76px);line-height:.96;margin:18px auto;max-width:880px;letter-spacing:-.055em}.hero h1 em{font-style:normal;color:var(--mag)}.hero p{font-size:19px;line-height:1.6;color:var(--muted);max-width:760px;margin:0 auto 18px}.source-note{display:inline-flex;gap:8px;align-items:center;margin:4px auto 18px;padding:9px 13px;border:1px solid rgba(255,255,255,.1);border-radius:999px;color:var(--muted);font-size:13px;background:rgba(255,255,255,.04)}
+    .btn{min-height:48px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--mag),var(--purple));color:#fff;font-weight:900;padding:14px 24px;cursor:pointer;box-shadow:0 16px 44px rgba(229,73,136,.28);font-size:15px}.btn:hover{filter:brightness(1.08)}.btn:focus-visible,.answer:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:rgba(255,255,255,.08);box-shadow:none;border:1px solid rgba(255,255,255,.12)}
+    .profile{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:28px 0}.profile label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.profile input{min-height:48px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:14px 18px;min-width:230px;outline:none}.profile input::placeholder{color:#c8bfd1}.profile input:focus{border-color:var(--mag)}
+    .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:30px}.node{padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:22px;background:rgba(255,255,255,.045);min-height:112px}.node b{display:block;color:#fff;margin-bottom:8px}.node span{color:var(--muted);font-size:13px}.node.active{border-color:var(--mag);box-shadow:0 0 42px rgba(229,73,136,.16)}
+    .card{border:1px solid var(--line);border-radius:30px;background:linear-gradient(180deg,rgba(28,18,44,.93),rgba(14,9,23,.9));box-shadow:0 32px 90px rgba(0,0,0,.35);padding:30px;position:relative;overflow:hidden}.card:before{content:"// ROAD AGÊNTICA";position:absolute;right:22px;top:18px;color:rgba(255,255,255,.08);font-weight:900;letter-spacing:.2em}.act{color:var(--gold);text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:900;margin-bottom:18px;padding-right:180px}.title{font-size:32px;line-height:1.08;margin:0 0 12px}.context{font-size:17px;line-height:1.6;color:var(--muted);border-left:3px solid var(--mag);padding-left:16px;margin:18px 0 24px}.question{font-size:20px;font-weight:850;line-height:1.4;margin:20px 0}.answers{display:grid;gap:12px}.answer{min-height:54px;width:100%;text-align:left;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 18px;color:#fff;font-size:15px;line-height:1.4;cursor:pointer;transition:.18s}.answer:hover:not(:disabled){border-color:rgba(229,73,136,.65);transform:translateY(-1px);background:rgba(229,73,136,.09)}.answer.chosen{border-color:var(--gold);background:rgba(255,209,102,.09)}.answer:disabled{cursor:default;color:#eee;opacity:.78}.answer.chosen:disabled{opacity:1}
+    textarea{width:100%;min-height:160px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;padding:16px;font:inherit;resize:vertical;outline:none}textarea:focus{border-color:var(--mag)}
+    .feedback{display:none;margin-top:20px;padding:20px;border-radius:20px;background:rgba(229,73,136,.09);border:1px solid rgba(229,73,136,.28);color:#f7eefa;line-height:1.55}.feedback.show{display:block}.feedback b{color:var(--gold)}.nav{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}.pill{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:var(--muted);font-size:13px}
+    .status-note{max-width:680px;margin:12px auto 0;color:var(--muted);font-size:14px;line-height:1.45}
+    .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.metric{padding:18px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1)}.metric strong{display:block;font-size:34px;color:var(--gold);margin-top:7px}.metric.wide{grid-column:1/-1}.small{color:var(--muted);font-size:14px;line-height:1.5}.dim{height:9px;background:rgba(255,255,255,.08);border-radius:999px;margin:9px 0 5px;overflow:hidden}.dim i{display:block;height:100%;background:linear-gradient(90deg,var(--mag),var(--purple));width:0}.gate{margin-top:18px;padding:18px;border:1px solid rgba(255,209,102,.3);border-radius:20px;background:rgba(255,209,102,.07)}.gate.pass{border-color:rgba(83,211,138,.4);background:rgba(83,211,138,.08)}.gate b{color:#fff}
+    pre{white-space:pre-wrap;background:#07040b;border:1px solid rgba(255,255,255,.1);padding:14px;border-radius:14px;color:#d8cde6;max-height:300px;overflow:auto}.footer-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.hidden{display:none!important}.error{color:#ffd0d0;background:rgba(255,128,128,.08);border:1px solid rgba(255,128,128,.3);padding:16px;border-radius:16px}
+    @media(max-width:720px){.glyphs{display:none}.top{padding:12px;gap:10px}.brand{font-size:12px;letter-spacing:.08em}.score{font-size:12px}main{width:min(94vw,680px);padding-top:30px}.result-grid{grid-template-columns:1fr}.metric.wide{grid-column:auto}.card{padding:22px;border-radius:24px}.card:before{display:none}.act{padding-right:0}.title{font-size:26px}.hero{padding:34px 0 24px}.hero h1{font-size:43px}.hero p{font-size:17px}.profile{display:grid}.profile input{width:100%;min-width:0}.nav{display:grid}.nav .btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="top" aria-label="Progresso do quiz">
+    <div class="brand">ROAD <span>//</span> AGÊNTICA</div>
+    <div class="bar" aria-hidden="true"><i id="progress"></i></div>
+    <div class="score"><span id="scoreLabel">Aguardando início</span></div>
+    <div class="glyphs" id="glyphs" aria-hidden="true"></div>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    <section class="screen active" id="intro">
+      <div class="hero">
+        <div class="eyebrow">Quiz V3 · Trilha Road Agêntica</div>
+        <h1>Guia estudado, <em>uso comprovado</em></h1>
+        <p>Esta versão verifica se você leu e consegue aplicar o conteúdo do site Road Agêntica e do Guia de uso do Roadzinho. Reconhecer palavras não basta: as questões exigem decisão.</p>
+        <div class="source-note">18 questões objetivas · 2 abertas · domínio equilibrado das duas fontes</div>
+        <div class="profile">
+          <label for="name">Seu nome</label><input id="name" autocomplete="name" placeholder="Seu nome" />
+          <label for="area">Área ou núcleo</label><input id="area" placeholder="Área / núcleo" />
+          <label for="email">E-mail Road</label><input id="email" autocomplete="email" placeholder="E-mail Road" />
+        </div>
+        <button class="btn" id="startBtn" type="button" disabled>Carregando questões…</button>
+        <p class="status-note" id="loadStatus" role="status">Preparando a experiência.</p>
+      </div>
+      <div class="map" id="map" aria-label="Etapas do quiz"></div>
+    </section>
+    <section class="screen" id="quiz" aria-live="polite"><div class="card" id="questionCard"></div></section>
+    <section class="screen" id="result">
+      <div class="card">
+        <div class="act">Resultado da V3</div>
+        <h2 class="title" id="resultTitle"></h2>
+        <p class="context" id="resultText"></p>
+        <div class="result-grid" id="resultGrid"></div>
+        <div id="masteryGate" class="gate"></div>
+        <div id="submissionBox" class="context"></div>
+        <h3>Respostas abertas para revisão qualitativa</h3>
+        <pre id="openAnswers"></pre>
+        <div class="footer-actions"><button class="btn" id="sendBtn" type="button">Registrar resposta e receber gabarito</button></div>
+        <p class="small">A pontuação objetiva mede domínio das duas fontes. As respostas abertas complementam a leitura e podem ser revisadas pela liderança da trilha.</p>
+      </div>
+    </section>
+  </main>
+  <script src="scoring.js"></script>
+  <script>
+    const CONTENT_URL = 'quiz-content.json';
+    const COLLECTION_ENDPOINT = 'https://script.google.com/a/macros/road.ag/s/AKfycbzcze-2Zc5-v1PbRoXDBnTKJeZFpNYXB350TZpOsAXRfGm94lCdVku5Q_Jfj09oNPEtCg/exec';
+    const glyphSymbols = ['[]','//','<>','{}','_','::','>>','##','⚡','◎','◆','✦','◈','✶','⬢','⌁','⟡','✺','✷','❖'];
+    let DATA = null;
+    let qs = [];
+    let idx = 0;
+    let answers = [];
+    let profile = {};
+    let submitting = false;
+    let firstChoiceLocked = false;
+
+    const $ = id => document.getElementById(id);
+    const show = id => {
+      document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+      $(id).classList.add('active');
+      $('conteudo').focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    const numericAnswers = () => answers.filter(answer => answer && answer.type === 'choice');
+    const sourceScores = () => RoadQuizScoring.computeScores(numericAnswers());
+    const currentProfile = () => RoadQuizScoring.classifyResult(sourceScores());
+    const average = values => values.length ? Math.round((values.reduce((a,b) => a + b, 0) / values.length) * 10) / 10 : 0;
+
+    function updateTop() {
+      const progress = qs.length ? Math.round((idx / qs.length) * 100) : 0;
+      $('progress').style.width = `${progress}%`;
+      const scores = sourceScores();
+      const closedAnswered = numericAnswers().length;
+      const finished = DATA && closedAnswered === DATA.scoreModel.closedQuestions && idx >= qs.length;
+      $('scoreLabel').textContent = finished
+        ? `${scores.total} pts · ${currentProfile().name}`
+        : `${closedAnswered}/${DATA?.scoreModel?.closedQuestions || 18} respostas`;
+      [...$('glyphs').children].forEach((element, i) => element.classList.toggle('done', i < idx));
+    }
+
+    function buildMap() {
+      const acts = [...new Set(qs.map(q => q.act))];
+      $('map').innerHTML = acts.map((act, i) => {
+        const count = qs.filter(q => q.act === act).length;
+        return `<div class="node ${i === 0 ? 'active' : ''}"><b>${act}</b><span>${count} ${count === 1 ? 'pergunta' : 'perguntas'} · aplicação guiada</span></div>`;
+      }).join('');
+    }
+
+    async function init() {
+      try {
+        const response = await fetch(CONTENT_URL, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        DATA = await response.json();
+        qs = DATA.questions;
+        $('glyphs').innerHTML = qs.map((q, i) => `<span>${glyphSymbols[i % glyphSymbols.length]}</span>`).join('');
+        buildMap();
+        updateTop();
+        $('startBtn').disabled = false;
+        $('startBtn').textContent = 'Começar a verificação';
+        $('startBtn').addEventListener('click', startQuiz);
+        $('sendBtn').addEventListener('click', submitViaForm);
+        $('loadStatus').textContent = 'Leu o site e o Guia? Comece a verificação.';
+      } catch (error) {
+        $('loadStatus').className = 'error';
+        $('loadStatus').textContent = 'Não foi possível carregar as questões. Atualize a página ou avise a pessoa responsável pela trilha.';
+      }
+    }
+
+    function startQuiz() {
+      const name = $('name').value.trim();
+      const area = $('area').value.trim();
+      const email = $('email').value.trim();
+      if (!name || !area || !email) {
+        alert('Preencha nome, área e e-mail Road antes de começar.');
+        return;
+      }
+      if (!/@road\.ag$/i.test(email)) {
+        alert('Use seu e-mail @road.ag para registrar a V3.');
+        return;
+      }
+      profile = {
+        name, area, email,
+        startedAt: new Date().toISOString(),
+        responseId: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`
+      };
+      show('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      updateTop();
+      firstChoiceLocked = false;
+      const q = qs[idx];
+      const number = idx + 1;
+      let html = `<div class="act">${q.act} · ${number}/${qs.length}</div><h2 class="title">${q.title}</h2><div class="context">${q.context}</div><div class="question">${q.question}</div>`;
+      if (q.type === 'choice') {
+        html += `<div class="answers">${q.options.map((option, i) => `<button class="answer" type="button" data-option="${i}">${option.text}</button>`).join('')}</div><div class="feedback" id="feedback" role="status"></div><div class="nav"><button class="btn hidden" id="continueBtn" type="button">Continuar</button></div>`;
+      } else {
+        html += `<textarea id="open" aria-label="Sua resposta" placeholder="${q.placeholder || 'Escreva aqui…'}"></textarea><div class="feedback show"><b>Como esta resposta será avaliada?</b><br>${q.openScoreRubric}</div><div class="nav"><button class="btn" id="saveOpenBtn" type="button">Continuar</button></div>`;
+      }
+      $('questionCard').innerHTML = html;
+      if (q.type === 'choice') {
+        document.querySelectorAll('.answer').forEach(button => button.addEventListener('click', () => choose(Number(button.dataset.option))));
+      } else {
+        $('saveOpenBtn').addEventListener('click', saveOpen);
+      }
+    }
+
+    function choose(optionIndex) {
+      if (firstChoiceLocked) return;
+      firstChoiceLocked = true;
+      const q = qs[idx];
+      const option = q.options[optionIndex];
+      document.querySelectorAll('.answer').forEach((button, i) => {
+        button.disabled = true;
+        button.classList.toggle('chosen', i === optionIndex);
+      });
+      $('feedback').innerHTML = '<b>Resposta registrada.</b><br>A primeira escolha é definitiva nesta versão. Feedback completo liberado após o registro.';
+      $('feedback').classList.add('show');
+      const best = q.options.find(item => item.score === 4);
+      answers[idx] = {
+        id: q.id,
+        type: q.type,
+        dimension: q.dimension,
+        primarySource: q.primarySource,
+        sourceRefs: q.sourceRefs,
+        question: q.question,
+        answer: option.text,
+        score: option.score,
+        feedback: option.feedback,
+        correctAnswer: best.text,
+        correctFeedback: best.feedback,
+        firstChoiceLocked: true
+      };
+      updateTop();
+      $('continueBtn').classList.remove('hidden');
+      $('continueBtn').addEventListener('click', next);
+      $('continueBtn').focus();
+    }
+
+    function saveOpen() {
+      const q = qs[idx];
+      const value = $('open').value.trim();
+      if (value.length < 20) {
+        alert('Descreva sua aplicação com um pouco mais de detalhe antes de continuar.');
+        return;
+      }
+      answers[idx] = {
+        id: q.id,
+        type: q.type,
+        dimension: q.dimension,
+        primarySource: q.primarySource,
+        sourceRefs: q.sourceRefs,
+        question: q.question,
+        answer: value,
+        score: null,
+        rubric: q.openScoreRubric
+      };
+      next();
+    }
+
+    function next() {
+      if (idx < qs.length - 1) {
+        idx += 1;
+        renderQuestion();
+      } else finish();
+    }
+
+    function firstMissingAnswerIndex() {
+      return qs.findIndex((q, i) => !answers[i] || answers[i].id !== q.id);
+    }
+
+    function finish() {
+      const missing = firstMissingAnswerIndex();
+      if (missing >= 0) {
+        idx = missing;
+        renderQuestion();
+        alert('Uma pergunta ficou sem resposta. Complete esta etapa para finalizar.');
+        return;
+      }
+      idx = qs.length;
+      updateTop();
+      const scores = sourceScores();
+      const resultProfile = RoadQuizScoring.classifyResult(scores);
+      $('resultTitle').textContent = `${resultProfile.name} · ${scores.total}/${DATA.scoreModel.maxPoints} pontos`;
+      $('resultText').textContent = resultProfile.description;
+
+      const dimensions = {};
+      numericAnswers().forEach(answer => (dimensions[answer.dimension] ||= []).push(answer.score));
+      const sourceCards = `
+        <div class="metric"><div class="small">Site Road Agêntica</div><strong>${scores.site}/${DATA.scoreModel.maxPerSource}</strong><div class="dim"><i style="width:${Math.round(scores.site / DATA.scoreModel.maxPerSource * 100)}%"></i></div></div>
+        <div class="metric"><div class="small">Guia de uso</div><strong>${scores.guide}/${DATA.scoreModel.maxPerSource}</strong><div class="dim"><i style="width:${Math.round(scores.guide / DATA.scoreModel.maxPerSource * 100)}%"></i></div></div>`;
+      const dimensionCards = Object.entries(DATA.dimensions).filter(([key]) => dimensions[key]).map(([key, label]) => {
+        const value = average(dimensions[key]);
+        return `<div class="metric"><div class="small">${label}</div><strong>${value}/4</strong><div class="dim"><i style="width:${Math.round(value / 4 * 100)}%"></i></div></div>`;
+      }).join('');
+      $('resultGrid').innerHTML = sourceCards + dimensionCards;
+
+      const masteryPassed = resultProfile.name === 'Domínio comprovado';
+      $('masteryGate').classList.toggle('pass', masteryPassed);
+      $('masteryGate').innerHTML = masteryPassed
+        ? '<b>Domínio das duas fontes comprovado.</b><br><span class="small">Você atingiu o total mínimo e o piso separado no site e no Guia.</span>'
+        : `<b>Domínio ainda não comprovado.</b><br><span class="small">A régua exige pelo menos ${DATA.scoreModel.masteryTotalMin}/${DATA.scoreModel.maxPoints} no total e ${DATA.scoreModel.masteryPerSourceMin}/${DATA.scoreModel.maxPerSource} em cada fonte. A nota total sozinha não compensa uma fonte pouco estudada.</span>`;
+
+      $('openAnswers').textContent = answers.filter(answer => answer.type === 'open').map(answer => `${answer.question}\n${answer.answer}`).join('\n\n');
+      $('submissionBox').innerHTML = COLLECTION_ENDPOINT
+        ? '<b>Resultado calculado localmente, ainda não registrado.</b><br>Use o botão abaixo para enviar a primeira resposta e permitir o acompanhamento da trilha.'
+        : '<b>Resultado calculado localmente.</b><br>O registro oficial será habilitado somente depois da adaptação e validação do coletor V3.';
+      $('sendBtn').disabled = !COLLECTION_ENDPOINT;
+      show('result');
+    }
+
+    function payload() {
+      const scores = sourceScores();
+      const resultProfile = RoadQuizScoring.classifyResult(scores);
+      return {
+        project: DATA.project,
+        version: DATA.version,
+        responseId: profile.responseId,
+        scoreModel: DATA.scoreModel,
+        sourceContract: DATA.sourceContract,
+        profile,
+        score: scores.total,
+        maxScore: DATA.scoreModel.maxPoints,
+        sourceScores: { site: scores.site, guide: scores.guide },
+        qualification: {
+          name: resultProfile.name,
+          masteryPassed: resultProfile.name === 'Domínio comprovado',
+          firstChoiceLocked: true
+        },
+        rank: resultProfile.name,
+        answers: qs.map((q, i) => answers[i]),
+        completedAt: new Date().toISOString(),
+        userAgent: navigator.userAgent
+      };
+    }
+
+    function submitViaForm() {
+      if (submitting) return;
+      const missing = firstMissingAnswerIndex();
+      if (missing >= 0) {
+        idx = missing;
+        show('quiz');
+        renderQuestion();
+        alert('Complete todas as perguntas antes de registrar.');
+        return;
+      }
+      if (!COLLECTION_ENDPOINT) {
+        $('submissionBox').innerHTML = '<b>Coletor ainda não configurado.</b><br>Avise a pessoa responsável pela trilha.';
+        return;
+      }
+      submitting = true;
+      $('sendBtn').disabled = true;
+      $('sendBtn').textContent = 'Registrando…';
+      $('submissionBox').innerHTML = '<b>Enviando para a confirmação oficial…</b><br>Não feche a aba até o coletor responder.';
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = COLLECTION_ENDPOINT;
+      form.target = '_self';
+      form.style.display = 'none';
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = 'payload';
+      input.value = JSON.stringify(payload());
+      form.appendChild(input);
+      document.body.appendChild(form);
+      form.submit();
+      setTimeout(() => form.remove(), 1000);
+    }
+
+    init();
+  </script>
+</body>
+</html>

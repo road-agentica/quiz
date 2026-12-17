@@ -1,29 +1,43 @@
 # Road Agêntica Quiz
 
-Aplicação estática do quiz **Road Agêntica: como preparar sua rotina para IA**.
+Aplicação estática da trilha Road Agêntica.
+
+## Versões
+
+- `/` — Quiz V2: do pedido bom à operação segura.
+- `/v1/` — Quiz V1: como preparar sua rotina para IA.
+- `/v3/` — Quiz V3: Guia estudado, uso comprovado.
+
+A V3 verifica domínio combinado do site Road Agêntica e do Guia de uso do Roadzinho. A escala objetiva continua em 18–72 pontos, mas não deve ser comparada diretamente às notas de maturidade do V1/V2: o construto da V3 é compreensão das fontes. O perfil máximo exige nota total e piso separado em cada fonte.
 
 ## Local
 
 ```bash
-cd /root/.hermes/ROAD/projetos/road-agentica-quiz-v1/app
-python3 -m http.server 4173
+npm run start
 ```
 
-Abrir: http://localhost:4173
+Abrir:
 
-## Deploy Vercel
+- V2: `http://localhost:4173/`
+- V1: `http://localhost:4173/v1/`
+- V3: `http://localhost:4173/v3/`
 
-Requer autenticação Vercel no ambiente.
+## Testes
 
 ```bash
-cd /root/.hermes/ROAD/projetos/road-agentica-quiz-v1/app
-npx vercel --prod
+npm test
 ```
+
+## Publicação
+
+O GitHub Pages usa a branch `main` e a raiz `/`. Preserve as rotas V1 e V2 ao publicar uma nova versão.
 
 ## Coleta de respostas
 
-V1 atual exporta JSON local. Para produção, conectar um endpoint de coleta:
+Os quizzes enviam um payload JSON ao coletor Road Agêntica. A V3 acrescenta:
 
-1. Google Apps Script Web App salvando no Google Sheets; ou
-2. Vercel Function + KV/Supabase; ou
-3. Google Forms, caso a experiência visual não seja prioridade.
+- pontuação separada entre site e Guia;
+- qualificação de domínio;
+- trava da primeira escolha;
+- referências de fonte por questão;
+- duas respostas abertas para revisão qualitativa.

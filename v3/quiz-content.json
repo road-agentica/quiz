@@ -1,0 +1,749 @@
+{
+  "project": "Road Agêntica — Guia estudado, uso comprovado",
+  "version": "v3.0",
+  "purpose": "Verificar se a pessoa leu, entendeu e consegue aplicar o conteúdo combinado do site Road Agêntica e do Guia de uso Roadzinho na prática.",
+  "sourceContract": {
+    "site": "Road Agêntica — contexto que vira método",
+    "guide": "Roadzinho na prática — Guia de uso, automação, autonomia e solução de problemas",
+    "note": "A V3 mede domínio das fontes. Não deve ser comparada diretamente às notas de maturidade do V1 ou V2."
+  },
+  "scoreModel": {
+    "closedQuestions": 18,
+    "minPoints": 18,
+    "maxPoints": 72,
+    "maxPerSource": 36,
+    "masteryTotalMin": 60,
+    "masteryPerSourceMin": 27
+  },
+  "dimensions": {
+    "foundations": "Fundamentos: diferencia projeto, método, Roadzinho, Segundo Cérebro e responsabilidade humana.",
+    "requests": "Pedidos e fontes: estrutura solicitações completas, delimitadas e verificáveis.",
+    "automation": "Rotinas e automações: torna o processo narrável e escolhe o menor formato seguro.",
+    "troubleshooting": "Diagnóstico: classifica falhas, preserva evidências e evita repetição ou reset inadequado.",
+    "autonomy": "Escopo e autonomia: diferencia capacidade técnica, autorização e acesso ao recurso.",
+    "application": "Aplicação: transfere o conteúdo das fontes para uma situação real da Road."
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "act": "ATO I · Entendeu o projeto?",
+      "type": "choice",
+      "dimension": "foundations",
+      "primarySource": "site",
+      "sourceRefs": [
+        "Um projeto organizacional, não uma ferramenta isolada",
+        "Como o universo se conecta"
+      ],
+      "detailDiscriminant": true,
+      "application": false,
+      "title": "Não é só um bot com um site bonito",
+      "context": "Uma pessoa resume a Road Agêntica como ‘o site onde fica o Roadzinho’. A frase reconhece dois elementos, mas reduz o projeto à ferramenta e à página pública.",
+      "question": "Qual explicação representa melhor a relação entre Road Agêntica, Roadzinho, Segundo Cérebro e pessoas?",
+      "options": [
+        {
+          "text": "Road Agêntica organiza a adoção; o Roadzinho consulta contexto e ajuda a operar; o Segundo Cérebro preserva conhecimento; pessoas fornecem critério e validam decisões.",
+          "score": 4,
+          "feedback": "Essa é a arquitetura apresentada no site: iniciativa, camada operacional, base de conhecimento e responsabilidade humana cumprem papéis diferentes e complementares."
+        },
+        {
+          "text": "Road Agêntica é o método geral; Roadzinho e Segundo Cérebro são duas formas de acessar o mesmo conhecimento, enquanto a liderança valida o resultado.",
+          "score": 3,
+          "feedback": "Você reconheceu o método e a validação humana, mas Roadzinho e Segundo Cérebro não são apenas duas interfaces equivalentes: um opera e o outro preserva contexto."
+        },
+        {
+          "text": "Road Agêntica reúne os materiais; o Roadzinho automatiza as rotinas; o Segundo Cérebro arquiva as entregas aprovadas; pessoas entram nas exceções.",
+          "score": 2,
+          "feedback": "A divisão parece plausível, porém estreita demais o papel das pessoas e transforma o Segundo Cérebro em arquivo final, quando ele também sustenta decisões, referências e aprendizados."
+        },
+        {
+          "text": "Road Agêntica é o portal público; Roadzinho é a ferramenta interna; Segundo Cérebro é a área restrita usada para guardar configurações.",
+          "score": 1,
+          "feedback": "Essa leitura confunde superfícies com o projeto. O site é uma porta de entrada, não a definição da Road Agêntica."
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "act": "ATO I · Entendeu o projeto?",
+      "type": "choice",
+      "dimension": "foundations",
+      "primarySource": "site",
+      "sourceRefs": [
+        "Da situação real à rotina confiável",
+        "Metodologia em seis etapas"
+      ],
+      "detailDiscriminant": true,
+      "application": true,
+      "title": "A ordem muda o risco",
+      "context": "Uma rotina já passou por Entender e Fundamentar: a situação está definida e fonte, objetivo, público, critério, restrição e saída foram confirmados.",
+      "question": "Segundo o método do site, qual é o próximo movimento antes do piloto?",
+      "options": [
+        {
+          "text": "Autorizar o escopo provisoriamente, porque a fonte e o critério já foram confirmados.",
+          "score": 2,
+          "feedback": "Fonte e critério são necessários, mas autorização vem depois de escolher o formato e testar o desenho."
+        },
+        {
+          "text": "Evoluir a rotina com indicadores de qualidade antes de escolher a solução.",
+          "score": 1,
+          "feedback": "Evoluir é a sexta etapa, baseada em uma rotina que já foi testada e autorizada."
+        },
+        {
+          "text": "Simplificar, escolhendo o menor formato seguro que resolva a situação.",
+          "score": 4,
+          "feedback": "Correto. A sequência do site é Entender, Fundamentar, Simplificar, Testar, Autorizar e Evoluir."
+        },
+        {
+          "text": "Testar imediatamente em ambiente controlado e descobrir durante o piloto qual formato funciona melhor.",
+          "score": 3,
+          "feedback": "O piloto controlado é importante, mas o método pede antes uma escolha consciente do menor formato seguro."
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "act": "ATO I · Entendeu o projeto?",
+      "type": "choice",
+      "dimension": "automation",
+      "primarySource": "site",
+      "sourceRefs": [
+        "Road Agêntica não significa automatizar tudo",
+        "Método antes de automação"
+      ],
+      "detailDiscriminant": false,
+      "application": true,
+      "title": "A vontade de automatizar chegou antes do processo",
+      "context": "Uma liderança quer automatizar uma demanda que muda toda semana e ainda depende de decisões não documentadas. O ganho potencial parece alto.",
+      "question": "Qual reação está mais alinhada ao site?",
+      "options": [
+        {
+          "text": "Criar uma automação pequena para identificar as regras conforme os erros aparecem.",
+          "score": 2,
+          "feedback": "Um teste pequeno pode ensinar, mas automatizar antes de tornar o processo narrável tende a acelerar a confusão."
+        },
+        {
+          "text": "Mapear o trabalho real, explicitar decisões e exceções e só então avaliar o menor formato seguro.",
+          "score": 4,
+          "feedback": "Correto. A Road começa pelo trabalho existente: primeiro organiza, depois testa e só então automatiza o que tem fonte, critério, responsável e valor."
+        },
+        {
+          "text": "Manter a execução humana e apenas acumular exemplos, sem mapear decisões e exceções, até a rotina parecer estável.",
+          "score": 3,
+          "feedback": "Acumular exemplos ajuda, mas esperar estabilidade não substitui o mapeamento explícito das decisões e exceções."
+        },
+        {
+          "text": "Suspender qualquer uso de IA até que o processo esteja totalmente estável e sem exceções.",
+          "score": 1,
+          "feedback": "O método não exige perfeição. Exige organização e teste controlado antes de ampliar a automação."
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "act": "ATO II · Pediu como quem estudou?",
+      "type": "choice",
+      "dimension": "requests",
+      "primarySource": "site",
+      "sourceRefs": [
+        "Quero usar o Roadzinho no dia a dia",
+        "Você não precisa conhecer ou citar a skill"
+      ],
+      "detailDiscriminant": true,
+      "application": true,
+      "title": "Qual skill eu preciso chamar?",
+      "context": "Uma pessoa precisa revisar um relatório e trava porque não sabe o nome da skill responsável por esse tipo de trabalho.",
+      "question": "O que ela deveria fazer de acordo com o site?",
+      "options": [
+        {
+          "text": "Consultar primeiro o catálogo técnico para descobrir o nome exato da skill e evitar um roteamento errado.",
+          "score": 1,
+          "feedback": "O catálogo pode ser útil para quem mantém o sistema, mas o colaborador não precisa conhecer a implementação para pedir ajuda."
+        },
+        {
+          "text": "Descrever a tarefa e mencionar a área; o Roadzinho pode completar os critérios durante a conversa.",
+          "score": 3,
+          "feedback": "Já permite começar, mas fonte, objetivo, público, critério, restrição e saída reduzem as lacunas que mudam o resultado."
+        },
+        {
+          "text": "Usar uma skill genérica de revisão e depois pedir uma segunda skill se faltar profundidade.",
+          "score": 2,
+          "feedback": "Essa escolha ainda transfere ao colaborador uma decisão de arquitetura que deveria ser do Roadzinho."
+        },
+        {
+          "text": "Descrever tarefa, fonte, objetivo, público, critério, restrição e saída; o Roadzinho deve identificar a capacidade adequada.",
+          "score": 4,
+          "feedback": "Correto. O nome da skill é implementação; o briefing humano precisa tornar a tarefa executável."
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "act": "ATO II · Pediu como quem estudou?",
+      "type": "choice",
+      "dimension": "autonomy",
+      "primarySource": "site",
+      "sourceRefs": [
+        "Quero saber meu escopo e minha autonomia",
+        "Três gates"
+      ],
+      "detailDiscriminant": false,
+      "application": true,
+      "title": "Integração não é autorização",
+      "context": "O Roadzinho possui integração com o Google Drive. A pessoa está autorizada a pedir uma edição naquele canal, mas a conta conectada não abre o arquivo específico.",
+      "question": "Qual diagnóstico respeita os três gates apresentados no site?",
+      "options": [
+        {
+          "text": "Trocar para a conta de outra pessoa que abra o arquivo, sem verificar se essa identidade está coberta pela autorização vigente.",
+          "score": 2,
+          "feedback": "Isso contorna o gate de identidade e recurso: acesso técnico de outra conta não prova autorização para usá-la."
+        },
+        {
+          "text": "A capacidade técnica e a autorização existem, mas falta permissão da identidade conectada no recurso exato.",
+          "score": 4,
+          "feedback": "Correto. Ferramenta, autorização e acesso ao recurso precisam existir ao mesmo tempo."
+        },
+        {
+          "text": "A autorização continua válida, e a operação poderá prosseguir quando a identidade conectada receber acesso ao arquivo.",
+          "score": 3,
+          "feedback": "Você identificou corretamente que a autorização não desaparece e que o acesso ao recurso é a pendência. A resposta mais precisa também nomeia separadamente capacidade técnica, autorização e permissão."
+        },
+        {
+          "text": "Como o canal é autorizado, o proprietário do arquivo deve ser solicitado automaticamente a conceder acesso.",
+          "score": 1,
+          "feedback": "Autorização no canal não permite ampliar ACL ou pedir acesso automaticamente em nome da pessoa."
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "act": "ATO III · Diagnóstico sem chute",
+      "type": "choice",
+      "dimension": "troubleshooting",
+      "primarySource": "site",
+      "sourceRefs": [
+        "Algo não está funcionando",
+        "Perda de contexto"
+      ],
+      "detailDiscriminant": false,
+      "application": true,
+      "title": "Misturou cliente, período e decisão",
+      "context": "Depois de uma conversa longa, o Roadzinho mistura dois clientes, ignora uma correção recente e retoma uma tarefa antiga.",
+      "question": "Qual é a primeira ação mais adequada?",
+      "options": [
+        {
+          "text": "Pedir um resumo curto do objetivo atual, decisões, restrições, lacunas e próxima ação, sem executar nada.",
+          "score": 4,
+          "feedback": "Correto. Primeiro tente reconstruir o contexto vigente. Se o resumo continuar contaminado, então use uma nova sessão."
+        },
+        {
+          "text": "Usar /new imediatamente e reenviar todo o histórico para garantir que nenhuma decisão seja perdida.",
+          "score": 3,
+          "feedback": "Uma nova sessão pode ser necessária, mas o primeiro passo é testar uma reconstrução curta; reenviar todo o histórico pode reproduzir a contaminação."
+        },
+        {
+          "text": "Usar /retry, porque a resposta anterior não respeitou o pedido e pode melhorar na segunda tentativa.",
+          "score": 1,
+          "feedback": "/retry repete a solicitação; não corrige um histórico que está misturando contextos."
+        },
+        {
+          "text": "Consultar /status e /profile antes de reconstruir o pedido, porque o problema pode ser de sessão ou perfil.",
+          "score": 2,
+          "feedback": "Esses comandos ajudam no diagnóstico, mas os sinais descritos são de perda de contexto, não prova de perfil errado."
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "act": "ATO II · Pediu como quem estudou?",
+      "type": "choice",
+      "dimension": "requests",
+      "primarySource": "site",
+      "sourceRefs": [
+        "Quero usar IA com menos retrabalho",
+        "Prompt grande não é sinônimo de prompt completo"
+      ],
+      "detailDiscriminant": false,
+      "application": true,
+      "title": "Muito texto, pouca direção",
+      "context": "Um pedido longo repete que a análise deve ser profunda e estratégica, mas não informa cliente, fonte, período, público, decisão, restrição nem formato.",
+      "question": "Qual melhoria torna o pedido realmente mais eficiente?",
+      "options": [
+        {
+          "text": "Reduzir o texto, manter o pedido de profundidade e acrescentar uma lista ampla de temas possíveis.",
+          "score": 2,
+          "feedback": "Menos texto reduz repetição, mas a lacuna central continua: falta delimitação operacional."
+        },
+        {
+          "text": "Manter o contexto completo, acrescentar o papel de diretor e pedir que a resposta priorize os pontos estratégicos.",
+          "score": 3,
+          "feedback": "O papel pode ajudar no enquadramento, mas não substitui fonte, decisão, critério, restrição e saída."
+        },
+        {
+          "text": "Pedir uma análise livre, usar o primeiro resultado como diagnóstico e só depois definir fontes e critérios.",
+          "score": 1,
+          "feedback": "Isso desloca para o Roadzinho a definição do que importa e aumenta idas e vindas."
+        },
+        {
+          "text": "Delimitar fontes, período, decisão, critérios, restrições e formato; retirar apenas o contexto que não altera a resposta.",
+          "score": 4,
+          "feedback": "Correto. Eficiência é reduzir retrabalho sem retirar o contexto essencial, não apenas reduzir tokens."
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "act": "ATO IV · Os termos mudam a decisão",
+      "type": "choice",
+      "dimension": "automation",
+      "primarySource": "site",
+      "sourceRefs": [
+        "Dicionário prático",
+        "Rotina agendada",
+        "Heartbeat",
+        "Monitoramento ou vigia"
+      ],
+      "detailDiscriminant": true,
+      "application": true,
+      "title": "Relatório, radar ou alerta?",
+      "context": "A liderança quer três comportamentos: executar e entregar automaticamente uma lista toda segunda; realizar um ritual periódico de leitura de riscos e decisões; acompanhar continuamente uma condição e avisar apenas quando ela mudar.",
+      "question": "Qual associação usa corretamente os termos do site?",
+      "options": [
+        {
+          "text": "Cron para disparar a lista toda segunda, dashboard para o ritual de riscos e heartbeat para avisar quando a condição mudar.",
+          "score": 1,
+          "feedback": "Cron é o disparador técnico, mas a associação troca heartbeat e monitoramento e não descreve a rotina agendada como formato de execução."
+        },
+        {
+          "text": "Template para estruturar a lista toda segunda, rotina agendada para o ritual de riscos e vigia para avisar quando a condição mudar.",
+          "score": 2,
+          "feedback": "Template organiza a saída, mas não representa sozinho a execução semanal nem o ritual de gestão."
+        },
+        {
+          "text": "Rotina agendada para a lista, heartbeat para acompanhar risco e decisão, monitoramento ou vigia para alertar quando a condição mudar.",
+          "score": 4,
+          "feedback": "Correto. Os três termos têm funções distintas: execução recorrente, radar de gestão e alerta por mudança."
+        },
+        {
+          "text": "Heartbeat para entregar a lista toda segunda, dashboard para o ritual de riscos e monitoramento para avisar quando a condição mudar.",
+          "score": 3,
+          "feedback": "Dashboard e monitoramento estão bem posicionados, mas o material diferencia heartbeat como radar/ritual de gestão e rotina agendada como execução em frequência."
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "act": "ATO I · Entendeu o projeto?",
+      "type": "choice",
+      "dimension": "foundations",
+      "primarySource": "site",
+      "sourceRefs": [
+        "Evoluir sem automatizar a bagunça",
+        "Enxergar",
+        "Organizar",
+        "Acompanhar",
+        "Orquestrar"
+      ],
+      "detailDiscriminant": true,
+      "application": true,
+      "title": "Depois de enxergar, ainda não é hora de orquestrar",
+      "context": "Uma área já mapeou fontes, rotinas, pessoas, histórico, decisões e dependências. Ainda faltam padrões compartilhados e critérios de qualidade.",
+      "question": "Qual estágio vem agora na trilha de maturidade apresentada no site?",
+      "options": [
+        {
+          "text": "Organizar: criar contexto compartilhado, checklists, templates, skills e critérios de qualidade.",
+          "score": 4,
+          "feedback": "Correto. A sequência é Enxergar, Organizar, Acompanhar e Orquestrar."
+        },
+        {
+          "text": "Acompanhar: instalar radares e alertas para descobrir na prática quais critérios faltam.",
+          "score": 3,
+          "feedback": "Radares ajudam depois, mas o estágio descrito ainda precisa organizar contexto e critérios antes do acompanhamento recorrente."
+        },
+        {
+          "text": "Orquestrar: coordenar as fontes já mapeadas e tratar os critérios como ajustes de operação.",
+          "score": 2,
+          "feedback": "Orquestrar pressupõe fontes, limites, exceções e governança definidos."
+        },
+        {
+          "text": "Automatizar: transformar as rotinas mapeadas em agentes e medir onde surgem inconsistências.",
+          "score": 1,
+          "feedback": "Quantidade de agentes não é a régua de maturidade; método e critérios vêm antes."
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "act": "ATO II · Pediu como quem estudou?",
+      "type": "choice",
+      "dimension": "requests",
+      "primarySource": "guide",
+      "sourceRefs": [
+        "A regra mais importante",
+        "Fonte, objetivo, público, critério, restrição e saída"
+      ],
+      "detailDiscriminant": false,
+      "application": true,
+      "title": "O pedido está quase completo",
+      "context": "O pedido informa a fonte, o objetivo, o público, o critério e a saída. A análise pode influenciar uma decisão de verba, mas o texto não diz o que não pode acontecer.",
+      "question": "Qual elemento material ainda falta segundo o Guia?",
+      "options": [
+        {
+          "text": "Contexto histórico, porque toda decisão precisa de uma explicação completa do que aconteceu antes.",
+          "score": 2,
+          "feedback": "Histórico pode ser relevante, mas o elemento explicitamente ausente no contrato mínimo é a restrição."
+        },
+        {
+          "text": "Prazo, porque sem data o Roadzinho não consegue priorizar a execução.",
+          "score": 3,
+          "feedback": "Prazo ajuda a operação, mas o risco descrito pede um limite explícito sobre a decisão de verba."
+        },
+        {
+          "text": "Restrição, como não recomendar nem alterar verba sem validação humana.",
+          "score": 4,
+          "feedback": "Correto. A restrição define o limite que não pode ser ultrapassado."
+        },
+        {
+          "text": "Exemplo de resposta ideal, porque o critério não funciona sem uma referência visual.",
+          "score": 1,
+          "feedback": "Exemplos podem acelerar qualidade, mas não substituem a restrição necessária neste caso."
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "act": "ATO II · Pediu como quem estudou?",
+      "type": "choice",
+      "dimension": "requests",
+      "primarySource": "guide",
+      "sourceRefs": [
+        "Quero usar um link, arquivo, planilha ou apresentação como fonte",
+        "Como validar"
+      ],
+      "detailDiscriminant": true,
+      "application": true,
+      "title": "Abrir o link não prova leitura integral",
+      "context": "O Roadzinho recebeu um link para um material extenso e devolveu uma conclusão sem explicar o que conseguiu acessar.",
+      "question": "Qual pedido de validação segue melhor o Guia?",
+      "options": [
+        {
+          "text": "Confirme o que conseguiu abrir, os trechos lidos e os pontos do material que sustentam a resposta.",
+          "score": 2,
+          "feedback": "Abrir o link e citar trechos ajuda, mas não cobre lacunas de leitura, identidade usada e partes não verificadas."
+        },
+        {
+          "text": "Informe se leu o material integralmente, quais seções apresentaram inconsistências e onde houve lacunas de leitura.",
+          "score": 1,
+          "feedback": "Essa amostragem não comprova leitura integral nem identifica a base da conclusão."
+        },
+        {
+          "text": "Liste as fontes utilizadas, a data ou versão de cada uma e os conflitos que possam afetar a conclusão.",
+          "score": 3,
+          "feedback": "É uma boa checagem editorial, mas ainda falta declarar acesso real, identidade relevante e partes sem verificação."
+        },
+        {
+          "text": "Declare acesso, leitura efetiva, identidade usada quando relevante, partes sem verificação e fontes da conclusão.",
+          "score": 4,
+          "feedback": "Correto. Esse é o conjunto de evidências recomendado pelo Guia para materiais usados como fonte."
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "act": "ATO V · Processo antes da automação",
+      "type": "choice",
+      "dimension": "automation",
+      "primarySource": "guide",
+      "sourceRefs": [
+        "Quero transformar uma rotina em automação",
+        "Primeiro: existe uma rotina de verdade?"
+      ],
+      "detailDiscriminant": false,
+      "application": true,
+      "title": "A pessoa sabe o resultado, mas não sabe o caminho",
+      "context": "Uma pessoa quer automatizar um relatório semanal. Ela sabe quem recebe e qual decisão será apoiada, mas não consegue explicar as etapas atuais nem as exceções.",
+      "question": "Qual deve ser o primeiro pedido ao Roadzinho?",
+      "options": [
+        {
+          "text": "Criar um template do relatório e usar a primeira execução para descobrir as etapas que faltam.",
+          "score": 3,
+          "feedback": "O template pode ajudar a visualizar a saída, mas ainda não substitui o mapeamento da rotina e das exceções."
+        },
+        {
+          "text": "Ajudar a mapear gatilho, entrada, etapas, decisões, exceções, ação, saída e evidência antes de recomendar automação.",
+          "score": 4,
+          "feedback": "Correto. Quando o processo ainda não é narrável, o primeiro entregável é o mapeamento assistido."
+        },
+        {
+          "text": "Rodar um piloto sem envio externo e registrar as etapas conforme forem acontecendo.",
+          "score": 2,
+          "feedback": "Um piloto controlado vem depois do desenho mínimo; sem mapa, o teste pode apenas reproduzir improvisos."
+        },
+        {
+          "text": "Escolher um cron semanal, porque a frequência e o público já estão definidos.",
+          "score": 1,
+          "feedback": "Frequência não torna o processo automatizável quando etapas, decisões e exceções continuam ocultas."
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "act": "ATO V · Processo antes da automação",
+      "type": "choice",
+      "dimension": "automation",
+      "primarySource": "guide",
+      "sourceRefs": [
+        "Qual é o menor formato que resolve?",
+        "Template"
+      ],
+      "detailDiscriminant": true,
+      "application": true,
+      "title": "Mesmo formato, toda semana, mas ainda manual",
+      "context": "Uma pessoa produz semanalmente a mesma saída, com campos e ordem estáveis. A rotina ainda está sendo validada e não há autorização para agendamento ou envio automático.",
+      "question": "Qual é o menor formato inicial mais adequado?",
+      "options": [
+        {
+          "text": "Template, porque a necessidade imediata é padronizar uma saída recorrente sem antecipar a execução automática.",
+          "score": 4,
+          "feedback": "Correto. O Guia associa saída recorrente com o mesmo formato a template. Agendamento pode vir depois do piloto e da autorização."
+        },
+        {
+          "text": "Checklist, porque a sequência repetida deve virar passos de conferência antes de padronizar o formato da entrega.",
+          "score": 3,
+          "feedback": "Checklist pode complementar a rotina, mas a característica central apresentada é a saída recorrente com formato estável."
+        },
+        {
+          "text": "Skill, porque a repetição semanal indica que o método precisa ser codificado para reaproveitamento.",
+          "score": 2,
+          "feedback": "Skill faz sentido quando o método precisa ser reaproveitado; aqui o primeiro ganho é padronizar a saída."
+        },
+        {
+          "text": "Cron, porque a frequência semanal já permite definir quando a execução deve começar.",
+          "score": 1,
+          "feedback": "Cron agenda a execução, mas não deve ser ativado antes de validar processo, fonte, qualidade, destino e autorização."
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "act": "ATO V · Processo antes da automação",
+      "type": "choice",
+      "dimension": "automation",
+      "primarySource": "guide",
+      "sourceRefs": [
+        "Como uma automação deve evoluir",
+        "Fase 4: autorização e ativação"
+      ],
+      "detailDiscriminant": true,
+      "application": true,
+      "title": "O piloto funcionou. E agora?",
+      "context": "Uma rotina passou por desenho e piloto assistido. A fonte, o período, a qualidade e a utilidade foram validados em ambiente controlado.",
+      "question": "O que precisa acontecer antes de entrar em operação?",
+      "options": [
+        {
+          "text": "Repetir o piloto por mais um ciclo e, se não houver erro, considerar a rotina automaticamente aprovada.",
+          "score": 1,
+          "feedback": "Repetição aumenta evidência, mas não substitui autorização e registro do escopo operacional."
+        },
+        {
+          "text": "Ativar em baixa frequência e usar o primeiro mês para registrar exceções, destino e responsável.",
+          "score": 2,
+          "feedback": "Esses elementos precisam estar definidos antes da ativação, não descobertos em produção."
+        },
+        {
+          "text": "Registrar apenas responsável e forma de pausar, porque fonte, período e qualidade já foram validados.",
+          "score": 3,
+          "feedback": "Responsável e pausa são importantes, mas ainda faltam escopo, frequência, destino, critérios, exceções e autorização aplicável."
+        },
+        {
+          "text": "Registrar escopo, frequência, destino, responsável, critérios, exceções e autorização aplicável; só então ativar.",
+          "score": 4,
+          "feedback": "Correto. Candidatura, piloto, autorização e ativação são estados diferentes."
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "act": "ATO III · Diagnóstico sem chute",
+      "type": "choice",
+      "dimension": "troubleshooting",
+      "primarySource": "guide",
+      "sourceRefs": [
+        "Perda de contexto",
+        "/new e /reset não corrigem"
+      ],
+      "detailDiscriminant": false,
+      "application": true,
+      "title": "Nova sessão, mesmo bloqueio",
+      "context": "A integração está sem autenticação válida e o recurso não pode ser aberto. A pessoa cogita usar /new para ‘limpar o erro’.",
+      "question": "Qual conduta demonstra que ela entendeu o Guia?",
+      "options": [
+        {
+          "text": "Usar /new uma vez e, se falhar, reenviar o pedido com o link do recurso.",
+          "score": 1,
+          "feedback": "Sessão nova não corrige autenticação, permissão nem acesso ao recurso."
+        },
+        {
+          "text": "Usar /profile para trocar para um perfil que tenha a integração carregada.",
+          "score": 2,
+          "feedback": "/profile ajuda a identificar o ambiente ativo, mas trocar identidade ou perfil não deve ser usado como atalho."
+        },
+        {
+          "text": "Validar estado vivo, perfil, integração, identidade e acesso ao recurso; classificar o bloqueio antes de qualquer nova autenticação.",
+          "score": 4,
+          "feedback": "Correto. O diagnóstico deve separar sessão, integração, identidade, autorização e permissão antes de sugerir correção."
+        },
+        {
+          "text": "Usar /status e /usage para provar que o problema não é contexto nem limite e então pedir nova autenticação.",
+          "score": 3,
+          "feedback": "Esses comandos ajudam a eliminar hipóteses, mas nova autenticação só deve ser sugerida depois de classificar a causa e o responsável."
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "act": "ATO III · Diagnóstico sem chute",
+      "type": "choice",
+      "dimension": "troubleshooting",
+      "primarySource": "guide",
+      "sourceRefs": [
+        "Mensagem de provider, limite ou indisponibilidade",
+        "Provider authentication failed"
+      ],
+      "detailDiscriminant": true,
+      "application": true,
+      "title": "Authentication failed não é convite para mexer em credencial",
+      "context": "No Discord aparece literalmente: ‘Provider authentication failed. Check the configured credentials; raw provider details are in the gateway logs.’",
+      "question": "Qual é a resposta inicial correta para uma pessoa usuária?",
+      "options": [
+        {
+          "text": "Usar /reset, reenviar uma vez e preservar o horário, porque a mensagem pode ser um estado antigo da sessão.",
+          "score": 2,
+          "feedback": "/reset não corrige autenticação do provider e pode apagar contexto útil para o diagnóstico."
+        },
+        {
+          "text": "Preservar a mensagem literal e o horário, não trocar conta ou credencial e acionar o responsável indicado.",
+          "score": 4,
+          "feedback": "Correto. A mensagem pública não prova sozinha se a causa é credencial, conta, pagamento, quota ou configuração."
+        },
+        {
+          "text": "Trocar temporariamente para outro provider disponível e registrar a falha depois.",
+          "score": 1,
+          "feedback": "Pessoa usuária comum não deve alterar provider ou usar fallback sem autorização e diagnóstico."
+        },
+        {
+          "text": "Consultar /usage e, se houver limite disponível, tentar novamente antes de escalar.",
+          "score": 3,
+          "feedback": "Consultar uso pode ajudar em outros casos, mas authentication failed exige preservar a evidência e não repetir tentativas como se fosse rate limit."
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "act": "ATO III · Diagnóstico sem chute",
+      "type": "choice",
+      "dimension": "troubleshooting",
+      "primarySource": "guide",
+      "sourceRefs": [
+        "Uma automação não executou ou a entrega não chegou"
+      ],
+      "detailDiscriminant": false,
+      "application": true,
+      "title": "Configurada, executada, entregue e boa são quatro coisas",
+      "context": "Um relatório recorrente não apareceu no canal esperado. Alguém sugere executar de novo imediatamente.",
+      "question": "Qual diagnóstico deve vir antes da reexecução?",
+      "options": [
+        {
+          "text": "Verificar agendamento, início, conclusão técnica, qualidade da saída e entrega; avaliar risco de duplicidade antes de repetir.",
+          "score": 4,
+          "feedback": "Correto. Configuração não prova execução, execução não prova entrega e entrega não prova qualidade."
+        },
+        {
+          "text": "Confirmar se o agendamento disparou e, se não houver mensagem no destino, executar manualmente uma vez em ambiente controlado.",
+          "score": 3,
+          "feedback": "Você começou pela camada certa, mas ainda falta verificar conclusão, saída, entrega e duplicidade antes da mutação."
+        },
+        {
+          "text": "Consultar /tasks para saber se o processo ainda roda; se não estiver listado, reenviar a solicitação.",
+          "score": 2,
+          "feedback": "A tarefa pode ter concluído tecnicamente sem entregar ou pode ter produzido efeitos externos. A lista de processos não basta."
+        },
+        {
+          "text": "Reexecutar em canal privado para evitar duplicidade pública e depois comparar os resultados.",
+          "score": 1,
+          "feedback": "Mudar o destino não elimina duplicidade em mensagens, registros ou tarefas já criados."
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "act": "ATO VI · Autonomia com endereço",
+      "type": "choice",
+      "dimension": "autonomy",
+      "primarySource": "guide",
+      "sourceRefs": [
+        "Tenho autonomia permanente",
+        "Minha autonomia vale em qualquer lugar?"
+      ],
+      "detailDiscriminant": false,
+      "application": true,
+      "title": "Autonomia permanente não é autonomia global",
+      "context": "Uma política vigente cobre a pessoa, o canal atual, o perfil, a integração, a identidade executora, o recurso, a ação e os limites do pedido.",
+      "question": "Como o Roadzinho deve agir?",
+      "options": [
+        {
+          "text": "Pedir nova confirmação porque toda ação com efeito externo precisa de aprovação por comando.",
+          "score": 2,
+          "feedback": "Gates sensíveis continuam valendo, mas uma autorização nominal vigente não deve ser reaberta a cada comando dentro do escopo."
+        },
+        {
+          "text": "Executar diretamente e usar a política como substituto de preflight, preview e readback.",
+          "score": 1,
+          "feedback": "Autonomia de negócio não elimina controles operacionais nem prova o resultado da ação."
+        },
+        {
+          "text": "Executar dentro do escopo, mas pedir aprovação se o volume ultrapassar o habitual, mesmo que a política não tenha limite explícito.",
+          "score": 3,
+          "feedback": "Prudência é válida, porém a decisão deve seguir os limites registrados, não criar uma nova aprovação por interpretação."
+        },
+        {
+          "text": "Executar sem reabrir a aprovação de negócio, mantendo preflight, deduplicação, preview quando aplicável e readback; fora dos limites, tratar como ampliação.",
+          "score": 4,
+          "feedback": "Correto. Autonomia tem endereço e limites; dentro deles, o fluxo segue com os controles previstos."
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "act": "ATO VII · Prova de aplicação",
+      "type": "open",
+      "dimension": "application",
+      "primarySource": "guide",
+      "sourceRefs": [
+        "A regra mais importante",
+        "Quero organizar uma demanda confusa"
+      ],
+      "title": "Transforme um pedido vago em pedido utilizável",
+      "context": "Pedido recebido: ‘Analisa esse cliente para mim e traz algo estratégico.’",
+      "question": "Reescreva o pedido sem inventar dados. Use perguntas ou placeholders para cliente, período, fonte, público, critério, restrição e saída ainda não informados.",
+      "placeholder": "Ex.: Analise [cliente] no período [período]. Antes de executar, confirme [fonte]...",
+      "openScoreRubric": "Atende: estrutura fonte, objetivo, público, critério, restrição e saída com placeholders ou perguntas e separa fato de hipótese. Atende parcialmente: organiza o pedido, mas deixa uma ou duas lacunas materiais sem marcação. Não atende: mantém o pedido vago ou não permite validar a entrega. Erro crítico: inventa cliente, período, fonte, aprovação, restrição ou outro fato não fornecido; ou expõe dado sensível."
+    },
+    {
+      "id": "q20",
+      "act": "ATO VII · Prova de aplicação",
+      "type": "open",
+      "dimension": "application",
+      "primarySource": "guide",
+      "sourceRefs": [
+        "Primeiro: existe uma rotina de verdade?",
+        "Pedido de automação"
+      ],
+      "title": "Mostre que o processo é narrável",
+      "context": "Escolha uma rotina real da sua área que poderia receber ajuda do Roadzinho sem começar pela tecnologia. Anonimize clientes, pessoas e projetos; não inclua links, credenciais, dados pessoais, valores confidenciais nem detalhes de acesso.",
+      "question": "De forma anonimizada, descreva gatilho, entrada e fonte, etapas em ordem, uma decisão ou exceção, ação esperada, saída com público e destino, critério de qualidade e evidência de funcionamento.",
+      "placeholder": "Use uma rotina concreta e anonimizada. Se não souber uma etapa, declare a lacuna em vez de inventar.",
+      "openScoreRubric": "Atende: apresenta rotina recorrente, sequência, fonte, decisão ou exceção, ação, saída, público, destino, critério e evidência. Atende parcialmente: descreve a rotina, mas omite até dois desses elementos sem comprometer a compreensão central. Não atende: traz desejo genérico, sem sequência operacional ou sem condição de validação. Erro crítico: inventa fatos; omite simultaneamente sequência, decisão/exceção e evidência; ou expõe cliente, pessoa, link, credencial, dado pessoal, valor confidencial ou detalhe de acesso."
+    }
+  ],
+  "feedbackPolicy": "delayed_until_registration"
+}
